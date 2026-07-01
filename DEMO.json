@@ -1,0 +1,46 @@
+{
+  "video_script": [
+    {"goto": "/", "wait_ms": 2500, "caption": "Odd One Out Daily - the community writes the puzzle"},
+    {"click": "a:has-text(\"Play today's puzzle\")", "wait_ms": 2000, "caption": "Open today's grid"},
+    {"fill": "input[name='word']", "value": "Panini press", "wait_ms": 700, "caption": "Add one word that fits the theme"},
+    {"click": "button:has-text('Add my word')", "wait_ms": 1800, "caption": "Your word joins the community grid"},
+    {"click": "button:has-text('Open voting')", "wait_ms": 1800, "caption": "The post flips to voting mode"},
+    {"click": "button:has-text('NFT ape')", "wait_ms": 1500, "caption": "Vote for the word that feels off"},
+    {"click": "button:has-text('Run the reveal')", "wait_ms": 4000, "caption": "The Phaser reveal unmasks the impostor"},
+    {"scroll": 500, "wait_ms": 1800, "caption": "See who planted it and bank streak points"},
+    {"goto": "/leaderboard", "wait_ms": 2500, "caption": "Weekly leaderboard and Best Impostor Hall of Fame"},
+    {"goto": "/settings", "wait_ms": 2000, "caption": "Bring your own key, demo mode by default"}
+  ],
+  "screenshot_shots": [
+    {"path": "/", "description": "Hero landing with today's theme preview grid", "wait_ms": 2500},
+    {"path": "/play", "description": "Live daily puzzle with the seeded community word grid", "wait_ms": 2200},
+    {"path": "/leaderboard", "description": "Weekly leaderboard and Best Impostor Hall of Fame", "wait_ms": 2000},
+    {"path": "/settings", "description": "Bring-your-own-key settings panel", "wait_ms": 1500}
+  ],
+  "submission": {
+    "inspiration": "We kept noticing the same pattern in our favorite subreddits: the games people actually return to every day are the ones where the community is part of the machine, not just the audience. r/place proved that one tiny action per person can build something huge, Wordle proved a shared daily challenge sparks endless comment-section banter, and Among Us proved that spotting a hidden impostor never gets old. We wanted a single game that stacks all three, and Odd One Out Daily is what came out.",
+    "what_it_does": "Every day a punchy theme drops in a subreddit, like 'things you regret buying'. Any redditor secretly adds one word that fits, while a rotating hidden impostor plants a word that almost belongs. Once enough words land, the post flips to voting and everyone hunts for the odd one out, then a short Phaser animation unmasks the impostor word and its author and hands out streak points. Because the players author every puzzle, it never runs out of content and every round is a fresh social mystery.",
+    "how_we_built_it": "We built the interactive post as a Next.js 14 App Router app in TypeScript with Tailwind for a cohesive dark, detective-themed UI. A small Node backend runs the submit-vote-reveal state machine through route handlers, session-scoped so a solo judge always gets a lively puzzle. Phaser 3 drives the unmasking animation. The design maps cleanly onto Devvit Web plus Reddit's built-in Redis and scheduler for a real subreddit deployment, and an optional OpenAI key lets the theme generator invent fresh prompts live.",
+    "challenges": "The hardest part was making a social-deduction game feel alive for a single judge with no other players. We solved it by pre-seeding realistic community submissions, an anonymized grid, and a demo fast-forward that jumps the phases so a full day-long cycle plays out in seconds. We also had to keep the Phaser scene from touching the server during SSR, which we handled by building it entirely inside a client effect.",
+    "accomplishments": "The full loop is rock solid: submit, vote, reveal, streaks, and a weekly leaderboard with a Best Impostor Hall of Fame. The reveal genuinely feels like a payoff moment, the whole thing fits a mobile viewport, and a judge can understand it in under a minute purely by playing.",
+    "what_we_learned": "Asynchronous deduction is a real gap. Almost every social-deduction design assumes synchronous, turn-based play, but Reddit posts are inherently staggered, so a game built for people acting at different times is a genuinely native fit rather than a clone. We also learned how much a single seeded demo shapes first impressions.",
+    "whats_next": [
+      "Ship the Devvit Web build and install it on a pilot subreddit for a live daily post.",
+      "Add subreddit-themed packs so moderators can tune prompts to their community's inside jokes.",
+      "Wire the Devvit scheduler for real morning-drop and evening-reveal phase transitions.",
+      "Introduce impostor coaching hints and a 'closest miss' stat for near-catches.",
+      "Add shareable reveal cards so players can post their catch to the thread."
+    ],
+    "built_with": [
+      "next.js-14",
+      "typescript",
+      "tailwindcss",
+      "react",
+      "phaser-3",
+      "devvit-web",
+      "reddit-redis",
+      "node.js"
+    ],
+    "category_hint": "Community-driven daily social-deduction game (Best Use of User Contributions)"
+  }
+}

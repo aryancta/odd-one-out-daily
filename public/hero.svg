@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" fill="none" role="img" aria-label="Odd One Out Daily">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#160f2b"/>
+      <stop offset="1" stop-color="#0d0a1a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.2" cy="0" r="1">
+      <stop stop-color="#7c4dff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7c4dff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="480" fill="url(#bg)"/>
+  <rect width="1200" height="480" fill="url(#glow)"/>
+  <g transform="translate(72 96)">
+    <rect x="0" y="0" width="52" height="52" rx="12" fill="#7c4dff"/>
+    <rect x="64" y="0" width="52" height="52" rx="12" fill="#5b3fb0"/>
+    <rect x="0" y="64" width="52" height="52" rx="12" fill="#5b3fb0"/>
+    <rect x="64" y="64" width="52" height="52" rx="12" fill="#f5a623"/>
+    <circle cx="90" cy="90" r="14" fill="#0d0a1a"/>
+    <circle cx="86" cy="86" r="4.5" fill="#ffd27d"/>
+  </g>
+  <text x="72" y="292" font-family="system-ui, Segoe UI, sans-serif" font-size="64" font-weight="800" fill="#f2effd">Odd One Out <tspan fill="#f5a623">Daily</tspan></text>
+  <text x="74" y="344" font-family="system-ui, Segoe UI, sans-serif" font-size="26" fill="#b9b2d8">The community writes the clues. You sniff out the impostor.</text>
+  <g transform="translate(74 384)" font-family="system-ui, Segoe UI, sans-serif" font-size="20" font-weight="600">
+    <rect x="0" y="0" width="150" height="44" rx="10" fill="#221a3a" stroke="#3a3358"/>
+    <text x="20" y="29" fill="#d8d3f0">NFT ape</text>
+    <rect x="166" y="0" width="150" height="44" rx="10" fill="#221a3a" stroke="#3a3358"/>
+    <text x="186" y="29" fill="#d8d3f0">Bread maker</text>
+    <rect x="332" y="0" width="188" height="44" rx="10" fill="#3a2a12" stroke="#f5a623"/>
+    <text x="352" y="29" fill="#f5c877">Emergency kayak</text>
+    <rect x="536" y="0" width="150" height="44" rx="10" fill="#221a3a" stroke="#3a3358"/>
+    <text x="556" y="29" fill="#d8d3f0">Foot spa</text>
+  </g>
+</svg>
